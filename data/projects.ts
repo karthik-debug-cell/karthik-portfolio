@@ -10,6 +10,10 @@ export type Project = {
   duration: string
   role: string
   tech: string[]
+  /** Configure the GitHub repository URL here when public; empty hides the link. */
+  githubUrl?: string
+  /** Configure a live deployment URL here when available; empty hides the link. */
+  liveUrl?: string
   summary: string
   subtitle: string
   alt: string
@@ -19,10 +23,10 @@ export type Project = {
   objectives: string[]
   roleDetails: string
   approach: string
-  modelDevelopment: string[]
+  features: string[]
+  architecture: string[]
   contributions: string[]
   results: string
-  metrics?: { label: string; val: string }[]
   implementation: string[]
   learnings: string[]
 }
@@ -32,106 +36,162 @@ const img = (s: string) => [1, 2, 3].map((n) => `${basePath}/assets/projects/${s
 
 export const projects: Project[] = [
   {
-    slug: 'forest-fire-detection',
-    title: 'Forest Fire Detection',
-    fullTitle: 'Forest Fire Detection using Satellite Imagery',
-    displayTitle: 'FOREST FIRE DETECTION',
+    slug: 'leaveflow',
+    title: 'LeaveFlow',
+    fullTitle: 'LeaveFlow — Employee Leave Management System',
+    displayTitle: 'LEAVEFLOW',
     projectNumber: 'PROJECT 01',
-    category: 'Machine Learning / Computer Vision',
-    cats: ['Machine Learning', 'Computer Vision'],
-    duration: 'March 2026 – April 2026',
+    category: 'Full Stack / AngularJS & PostgreSQL',
+    cats: ['Full Stack', 'Frontend', 'Backend', 'Angular', 'Node.js'],
+    duration: 'Full Stack Web App',
     year: '2026',
-    role: 'Satellite Imagery Data & Model Training (Team Project)',
-    tech: ['Python', 'PyTorch', 'Torchvision', 'Transfer Learning', 'ResNet', 'Streamlit', 'Pandas'],
-    summary: 'Developed a deep learning-based forest fire detection system using satellite imagery to identify fire-affected zones.',
-    subtitle: 'Satellite Imagery / Deep Learning',
-    alt: 'High-resolution satellite view of forest landscape with active wildfire detection',
-    images: img('forest-fire-detection'),
-    overview: 'Developed a deep learning-based forest fire detection system using satellite imagery to identify fire-affected zones.',
-    problem: 'Forest fires spread rapidly across vast wilderness areas where early visual discovery from the ground is difficult. High-resolution satellite observation provides wide surveillance, but baseline or uncalibrated models often generate high false-positive detection rates that hinder prompt response.',
-    objectives: [
-      'Fine-tune a ResNet image classifier on satellite imagery to identify fire-affected zones',
-      'Optimize the transfer-learning model to reduce false-positive detections by 18%',
-      'Evaluate model performance and achieve an F1 score of 0.88',
+    role: 'Full Stack Developer',
+    tech: [
+      'AngularJS 1.8',
+      'JavaScript',
+      'Express.js',
+      'Node.js',
+      'PostgreSQL',
+      'REST API',
+      'JWT Authentication',
+      'Bootstrap 5',
     ],
-    roleDetails: 'Satellite Imagery Data & Model Training (Team Project) — responsible for satellite imagery data preparation, preprocessing pipelines, transfer learning model training, and fine-tuning evaluation to minimize false-positive classifications.',
-    approach: 'Applied transfer learning using a convolutional ResNet architecture pretrained on visual representations and fine-tuned on satellite imagery to identify fire-affected zones with high precision.',
-    modelDevelopment: [
-      'Developed a PyTorch ResNet image classifier fine-tuned on satellite data.',
-      'Utilized Torchvision for data preprocessing, augmentations, and transfer learning workflows.',
-      'Built an interactive inference application with Streamlit and processed tabular evaluation metrics using Pandas.',
+    githubUrl: '',
+    liveUrl: '',
+    summary:
+      'A full-stack employee leave management system that allows employees to apply for leave, monitor leave balances, and track request statuses while administrators manage employees and approve or reject leave requests.',
+    subtitle: 'AngularJS 1.8 · Node.js · Express.js · PostgreSQL',
+    alt: 'LeaveFlow employee leave management SaaS dashboard displaying calendar, leave balances, and approval statuses',
+    images: img('leaveflow'),
+    overview:
+      'LeaveFlow is a full-stack employee leave management system built to streamline how organizations submit, validate, and approve time-off requests. Employees can apply for full-day or half-day leave, monitor remaining leave balances, and cancel or track requests in real time, while administrators oversee employee directories, enforce quota and overlap rules, and review department leave reports.',
+    problem:
+      'Manual spreadsheet-based or email-driven leave tracking leads to scheduling conflicts, miscalculated leave balances, slow approval turnaround, and limited visibility into team availability across departments.',
+    objectives: [
+      'Build separate authenticated workflows for employees and administrators using JWT-based role authorization',
+      'Enforce server-side leave overlap detection and leave quota validation in PostgreSQL before persisting requests',
+      'Deliver a responsive, intuitive interface for leave applications, balance monitoring, half-day requests, and admin reporting',
+    ],
+    roleDetails:
+      'End-to-end full-stack implementation across the AngularJS 1.8 + Bootstrap 5 frontend, Express.js REST APIs, JWT authentication middleware, and PostgreSQL relational schema design.',
+    approach:
+      'Structured the application with clear separation between a modular AngularJS client and a stateless Node.js/Express REST API backed by normalized PostgreSQL tables, ensuring strict validation at both the form and API layers.',
+    features: [
+      'Employee and administrator roles',
+      'JWT-based authentication',
+      'Employee leave application',
+      'Leave balance tracking',
+      'Half-day leave support',
+      'Leave request cancellation',
+      'Admin approval and rejection workflow',
+      'Employee management',
+      'Dashboard and reports',
+      'Leave overlap validation',
+      'Leave quota validation',
+    ],
+    architecture: [
+      'AngularJS 1.8 single-page frontend styled with responsive Bootstrap 5 grids, modals, and status views',
+      'Express.js and Node.js RESTful endpoints protected by JWT verification and role-based access middleware',
+      'PostgreSQL database queries enforcing transactional leave balance updates, date-range overlap checks, and quota rules',
     ],
     contributions: [
-      'Developed a PyTorch ResNet image classifier fine-tuned on satellite data.',
-      'Evaluated model performance using an F1 score.',
-      'Achieved an F1 score of 0.88.',
-      'Reduced false-positive detections by 18% during evaluation.',
+      'Designed and implemented REST API routes for authentication, employee CRUD, leave requests, and admin approvals',
+      'Implemented JWT authentication and role-based route protection separating employee and administrator actions',
+      'Built server-side leave overlap and quota validation checks along with half-day and request cancellation workflows',
+      'Created responsive dashboards displaying leave balances, request history, and administrative summaries',
     ],
-    results: 'Achieved an F1 score of 0.88 and reduced false-positive detections by 18% during evaluation.',
-    metrics: [
-      { label: 'F1 Score', val: '0.88' },
-      { label: 'False-Positive Reduction', val: '18%' },
-    ],
+    results:
+      'Delivered a cohesive full-stack employee leave platform unifying self-service leave applications, automated balance and overlap validation, and administrative approval workflows.',
     implementation: [
-      'Preprocessed and managed satellite imagery datasets in Python and Pandas',
-      'Fine-tuned a pretrained PyTorch ResNet classifier with Torchvision transfer learning',
-      'Deployed an interactive demonstration app in Streamlit for inference evaluation',
+      'Structured relational tables in PostgreSQL for users, leave balances, leave types, and approval audit states',
+      'Built Express.js controllers with input validation for date overlaps, half-day calculations, and remaining quotas',
+      'Connected AngularJS services and controllers to REST endpoints using clean token-based authorization headers',
     ],
     learnings: [
-      'Transfer learning with ResNet effectively captures complex satellite terrain features',
-      'Reducing false-positive detections by 18% significantly improves operational reliability',
-      'Rigorous evaluation metrics like F1 score are essential for mission-critical environmental monitoring',
+      'Enforcing business rules like leave overlap and quota validation at the backend database layer prevents inconsistent state',
+      'Clear role separation with JWT middleware keeps employee and admin endpoints cleanly organized and maintainable',
+      'Thoughtful dashboard states for pending, approved, rejected, and cancelled requests greatly improve everyday usability',
     ],
   },
   {
-    slug: 'tomato-disease-classification',
-    title: 'Tomato Disease Classification',
-    fullTitle: 'Tomato Disease Classification using Transfer Learning',
-    displayTitle: 'TOMATO DISEASE CLASSIFICATION',
+    slug: 'resumeai-portal',
+    title: 'ResumeAI Portal',
+    fullTitle: 'ResumeAI Portal — AI-Powered Resume Screening Platform',
+    displayTitle: 'RESUMEAI PORTAL',
     projectNumber: 'PROJECT 02',
-    category: 'Deep Learning / Computer Vision',
-    cats: ['Deep Learning', 'Computer Vision'],
-    duration: 'November 2025 – December 2025',
-    year: '2025',
-    role: 'Deep Learning & Computer Vision Research',
-    tech: ['Python', 'Google Colab', 'TensorFlow', 'PyTorch', 'Transfer Learning', 'ResNet-50', 'Vision Transformer (ViT)', 'NumPy', 'Pandas'],
-    summary: 'Developed a deep learning-based image classification system to identify tomato leaf diseases by applying transfer learning on pretrained ResNet-50 and Vision Transformer (ViT) architectures.',
-    subtitle: 'Computer Vision / Transfer Learning',
-    alt: 'Botanical macro visual of tomato plant foliage and leaf disease classification',
-    images: img('tomato-disease-classification'),
-    overview: 'Developed a deep learning-based image classification system to identify tomato leaf diseases by applying transfer learning on pretrained ResNet-50 and Vision Transformer (ViT) architectures.',
-    problem: 'Tomato leaf diseases cause substantial crop damage if undetected in early stages. Manual visual inspection by farmers across expansive crop canopies is labor-intensive and subjective, necessitating automated, reliable computer-vision diagnostics.',
-    objectives: [
-      'Perform image preprocessing and data augmentation across tomato leaf imagery',
-      'Prepare and manage the experimental dataset using Google Colab',
-      'Train and evaluate pretrained ResNet-50 and Vision Transformer (ViT) models',
-      'Compare model performance to identify the most effective transfer-learning approach',
+    category: 'Full Stack / React & MongoDB',
+    cats: ['Full Stack', 'Frontend', 'Backend', 'React', 'Node.js'],
+    duration: 'Full Stack Web App',
+    year: '2026',
+    role: 'Full Stack Developer',
+    tech: [
+      'React',
+      'Vite',
+      'JavaScript',
+      'Express.js',
+      'Node.js',
+      'MongoDB',
+      'REST API',
+      'JWT Authentication',
+      'OpenRouter API',
+      'Bootstrap 5',
     ],
-    roleDetails: 'End-to-end model development and comparative research: image preprocessing, dataset curation in Google Colab, and transfer learning training across convolutional and transformer architectures.',
-    approach: 'Applied transfer learning on pretrained convolutional ResNet-50 and attention-based Vision Transformer (ViT) architectures, evaluating comparative feature extraction efficacy on augmented tomato leaf disease images.',
-    modelDevelopment: [
-      'Prepared the dataset and executed image preprocessing pipelines using Google Colab.',
-      'Performed comprehensive data augmentation to handle varied illumination, scale, and lesion orientations.',
-      'Trained and evaluated pretrained ResNet-50 and Vision Transformer (ViT) models using PyTorch and TensorFlow.',
-      'Compared model performance to identify the most effective transfer-learning approach for the classification task.',
+    githubUrl: '',
+    liveUrl: '',
+    summary:
+      'A full-stack recruitment platform where candidates upload resumes and receive job-match analysis based on skills and job requirements. Recruiters can manage job listings, review candidates, and access screening insights through an administrative dashboard.',
+    subtitle: 'React · Vite · Node.js · Express.js · MongoDB',
+    alt: 'ResumeAI Portal React recruitment platform interface showing job listings, resume match score, and recruiter dashboard',
+    images: img('resumeai-portal'),
+    overview:
+      'ResumeAI Portal is a full-stack recruitment web application built with React, Vite, Node.js, Express.js, and MongoDB. Candidates browse open roles, upload resumes securely, and receive structured job-match scores highlighting matched and missing skills. On the recruiter side, authenticated administrators manage job postings, inspect parsed candidate profiles, and review screening insights inside a centralized dashboard.',
+    problem:
+      'Hiring teams often manually sift through unstructured resume files across open roles, while applicants receive little structured feedback on how their skills align with posted job requirements.',
+    objectives: [
+      'Build a responsive React + Vite frontend connecting a candidate job portal with an authenticated recruiter admin dashboard',
+      'Develop a Node.js and Express.js REST API handling secure resume uploads, text parsing, and MongoDB document persistence',
+      'Integrate external OpenRouter API analysis with a reliable keyword-based fallback engine so screening remains functional regardless of API availability',
+    ],
+    roleDetails:
+      'Full-stack architecture and implementation: React SPA development with Vite and Bootstrap 5, Express.js REST API endpoints, MongoDB schemas, JWT admin authentication, and external API integration.',
+    approach:
+      'Engineered a resilient web application architecture centered on CRUD job management, candidate submission pipelines, and secure file parsing, using the OpenRouter API as an integrated analysis layer backed by deterministic keyword matching.',
+    features: [
+      'Job listing portal',
+      'Resume upload and parsing',
+      'Resume-job matching analysis',
+      'Matched and missing skill identification',
+      'Candidate match score',
+      'Recruiter dashboard',
+      'Job management',
+      'Candidate management',
+      'AI-powered resume analysis',
+      'Keyword-based fallback analysis',
+      'Admin authentication',
+      'Secure resume handling',
+    ],
+    architecture: [
+      'React and Vite frontend styled with Bootstrap 5 providing instant job search, resume submission views, and recruiter tables',
+      'Express.js and Node.js backend managing REST APIs, JWT admin authentication, and secure resume upload & text extraction',
+      'MongoDB database persisting job definitions, candidate records, parsed skill arrays, and screening match results',
     ],
     contributions: [
-      'Performed image preprocessing and data augmentation.',
-      'Prepared the dataset using Google Colab.',
-      'Trained and evaluated pretrained ResNet-50 and ViT models.',
-      'Compared model performance to identify the most effective transfer-learning approach for the classification task.',
+      'Built the React + Vite frontend with candidate job browsing, resume upload feedback, and an admin management dashboard',
+      'Developed Express.js REST endpoints and MongoDB models for jobs, candidate submissions, and screening reports',
+      'Implemented JWT-based administrator authentication and secure resume file validation and parsing pipelines',
+      'Integrated OpenRouter API screening alongside a deterministic keyword-based fallback analyzer for consistent results',
     ],
-    results: 'Trained and evaluated pretrained ResNet-50 and ViT models, comparing convolutional and transformer feature representations to determine the most effective transfer-learning architecture for tomato leaf disease identification.',
-    metrics: undefined,
+    results:
+      'Delivered an end-to-end recruitment portal uniting job discovery, secure resume parsing, database-backed candidate tracking, and automated match scoring inside a responsive web interface.',
     implementation: [
-      'Preprocessed leaf images and applied data augmentations with NumPy and OpenCV transforms',
-      'Configured Google Colab training environments for PyTorch and TensorFlow model fine-tuning',
-      'Evaluated convolutional and vision transformer representations against diverse disease categories',
+      'Configured MongoDB collections and Express routes for job creation, updates, deletion, and filtered candidate retrieval',
+      'Implemented file type checks, size validation, and resume parsing before running skill-comparison scoring',
+      'Added a fallback keyword matcher so match scores and matched/missing skill breakdowns always resolve reliably',
     ],
     learnings: [
-      'Data augmentation is essential for generalizing across diverse greenhouse and field conditions',
-      'Transfer learning drastically reduces training convergence time for specialized plant pathology tasks',
-      'Comparing ViT and CNN architectures provides complementary insights into local vs global lesion patterns',
+      'Designing external AI API integrations with deterministic fallback logic prevents single points of failure in user-facing apps',
+      'Separating public candidate submission routes from JWT-protected recruiter routes simplifies security auditing',
+      'Clean REST API contracts between React and Express keep complex dashboard filtering predictable and responsive',
     ],
   },
 ]

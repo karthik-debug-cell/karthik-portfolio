@@ -8,7 +8,7 @@ import { reduced } from './Shell'
 import type { Project } from '@/data/projects'
 
 gsap.registerPlugin(Flip)
-const cats = ['All', 'Computer Vision', 'Deep Learning', 'Machine Learning']
+const cats = ['All', 'Full Stack', 'Frontend', 'Backend', 'React', 'Angular', 'Node.js']
 
 export default function ProjectGrid({ projects }: { projects: Project[] }) {
   const [f, setF] = useState('All')

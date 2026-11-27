@@ -5,13 +5,37 @@ import 'lenis/dist/lenis.css'
 import './globals.css'
 import Shell from '@/components/Shell'
 
-const desc = 'Karthik: information technology student building digital experiences through code, data and AI.'
+const title = 'Karthik M | Full Stack Developer'
+const desc =
+  'Full Stack Developer specializing in React, Angular, Node.js, and Express.js. Explore my web applications, development projects, and technical skills.'
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
-  title: { default: 'Karthik | Data, AI & Software', template: '%s | Karthik' },
+  title: { default: title, template: '%s | Karthik M' },
   description: desc,
-  openGraph: { title: 'Karthik | Data, AI & Software', description: desc, type: 'website', images: [{ url: '/og.jpg', width: 1200, height: 630 }] },
-  twitter: { card: 'summary_large_image' },
+  keywords: [
+    'Karthik M',
+    'Full Stack Developer',
+    'React Developer',
+    'Angular Developer',
+    'Node.js',
+    'Express.js',
+    'PostgreSQL',
+    'MongoDB',
+    'REST API',
+    'Web Applications',
+  ],
+  openGraph: {
+    title,
+    description: desc,
+    type: 'website',
+    images: [{ url: '/og.jpg', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description: desc,
+  },
 }
 export const viewport: Viewport = { themeColor: '#F5F4F0' }
 

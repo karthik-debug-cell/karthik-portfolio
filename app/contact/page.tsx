@@ -3,7 +3,7 @@ import ContactContent from '@/components/ContactContent'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Get in touch with Karthik M — Open to opportunities in Data, AI and Software.',
+  description: 'Get in touch with Karthik M — Full Stack Developer specializing in React, Angular, Node.js, and Express.js.',
 }
 
 export default function Contact() {

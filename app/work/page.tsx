@@ -5,7 +5,8 @@ import { projects } from '@/data/projects'
 
 export const metadata: Metadata = {
   title: 'Work',
-  description: 'Selected computer vision and deep learning projects: Forest Fire Detection and Tomato Disease Classification.',
+  description:
+    'Full-stack web applications by Karthik M: LeaveFlow (Employee Leave Management System) and ResumeAI Portal (AI-Powered Resume Screening Platform).',
 }
 
 export default function Work() {
@@ -13,7 +14,7 @@ export default function Work() {
     <section className="wrap page-top">
       <h1 className="disp h-xl"><L>Work</L></h1>
       <p className="lead" data-fade>
-        Two featured projects in machine learning, deep learning and computer vision: satellite imagery fire detection and transfer-learning tomato leaf disease classification.
+        Two full-stack web applications built with React, AngularJS, Node.js, Express.js, PostgreSQL, and MongoDB—featuring REST APIs, role-based JWT authentication, and responsive interfaces.
       </p>
       <ProjectGrid projects={projects} />
     </section>

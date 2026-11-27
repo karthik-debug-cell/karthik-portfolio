@@ -5,7 +5,8 @@ import L from '@/components/Mask'
 import { projects } from '@/data/projects'
 import { profile, skills } from '@/data/profile'
 
-const statement = 'I study information technology and spend my time turning messy data into models, and models into software people can use.'
+const statement =
+  'I build responsive React and Angular frontends, REST APIs with Node.js and Express.js, and database-backed full-stack web applications.'
 
 export default function Home() {
   const f = projects[0]
@@ -13,16 +14,18 @@ export default function Home() {
     <>
       <section className="hero wrap">
         <div className="hero-top meta" data-fade>
-          <span>Information Technology Student</span>
-          <span className="avail"><i /> Available for internships and collaborations</span>
+          <span>Full Stack Developer · React · Angular · Node.js · Express.js</span>
+          <span className="avail"><i /> Available for full-stack roles and collaborations</span>
         </div>
         <h1 className="disp hero-h">
-          <L className="kick">Hello, I’m Karthik.</L>
-          <L>I build digital</L><L>experiences through</L><L>code, data &amp; AI.</L>
+          <L className="kick">Hello, I’m Karthik M — Full Stack Developer.</L>
+          <L>I build modern</L><L>full-stack web</L><L>applications.</L>
         </h1>
         <div className="hero-bot">
           <div data-fade>
-            <p className="lead">Data Analytics, Artificial Intelligence and Software Development, studied at Ramco Institute of Technology.</p>
+            <p className="lead">
+              Responsive React and Angular interfaces connected to Node.js and Express.js REST APIs, JWT authentication, and PostgreSQL or MongoDB databases.
+            </p>
             <span className="scroll meta"><b /> Scroll</span>
           </div>
           <TLink href={`/work/${f.slug}`} className="feat" data-fade data-cursor="View project">
@@ -61,7 +64,7 @@ export default function Home() {
                   {p.summary}
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px', alignItems: 'center', marginTop: '12px' }}>
-                  <p className="meta">{p.tech.slice(0, 5).join(', ')}</p>
+                  <p className="meta">{p.tech.slice(0, 6).join(', ')}</p>
                   <span className="ulink" style={{ marginLeft: 'auto', fontSize: '0.86rem' }}>
                     View project <ArrowUpRight size={14} />
                   </span>

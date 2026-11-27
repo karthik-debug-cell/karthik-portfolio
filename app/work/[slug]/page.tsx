@@ -42,13 +42,12 @@ export default async function Project({ params }: Props) {
 
   return (
     <article>
-      {/* 13. Back to Work link (Header) */}
+      {/* Header & Back to Work */}
       <header className="wrap page-top">
         <TLink href="/work" className="ulink back" data-fade>
           <ArrowLeft size={16} /> Back to work
         </TLink>
 
-        {/* 2. Project title */}
         <h1 className="disp h-xl dh">
           {p.fullTitle.split(' ').map((w, k) => (
             <L key={k} className="in">{w}&nbsp;</L>
@@ -61,22 +60,45 @@ export default async function Project({ params }: Props) {
             <p>{p.category}</p>
           </div>
           <div>
-            <span className="meta">Duration</span>
-            <p>{p.duration}</p>
-          </div>
-          <div>
             <span className="meta">Role</span>
             <p>{p.role}</p>
           </div>
           <div>
-            <span className="meta">Domain</span>
+            <span className="meta">Stack</span>
             <p>{p.subtitle}</p>
           </div>
         </div>
         <p className="lead" data-fade>{p.summary}</p>
+
+        {(p.githubUrl || p.liveUrl) && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', marginTop: '24px' }} data-fade>
+            {p.githubUrl && (
+              <a
+                href={p.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ulink"
+                data-cursor="Repository"
+              >
+                View source on GitHub <ArrowUpRight size={16} />
+              </a>
+            )}
+            {p.liveUrl && (
+              <a
+                href={p.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ulink"
+                data-cursor="Live app"
+              >
+                Open live application <ArrowUpRight size={16} />
+              </a>
+            )}
+          </div>
+        )}
       </header>
 
-      {/* 1. Full-width hero image */}
+      {/* Hero visual */}
       <div className="wrap">
         <div className="pimg dhero" data-clip>
           <div className="px" data-parallax>
@@ -85,17 +107,14 @@ export default async function Project({ params }: Props) {
         </div>
       </div>
 
-      {/* 3. Project overview */}
       <Row label="Project overview">
         <p className="big">{p.overview}</p>
       </Row>
 
-      {/* 4. Problem statement */}
       <Row label="Problem statement">
         <p className="big">{p.problem}</p>
       </Row>
 
-      {/* 5. Project objectives */}
       <Row label="Project objectives">
         <ul className="list">
           {p.objectives.map((o) => (
@@ -104,27 +123,27 @@ export default async function Project({ params }: Props) {
         </ul>
       </Row>
 
-      {/* 6. My role */}
-      <Row label="My role">
-        <p className="big">{p.role}</p>
-        <p style={{ color: 'var(--tx2)', marginTop: '8px' }}>{p.roleDetails}</p>
+      <Row label="Key features">
+        <p className="tags">
+          {p.features.map((feat) => (
+            <span key={feat}>{feat}</span>
+          ))}
+        </p>
       </Row>
 
-      {/* 7. Technical approach */}
-      <Row label="Technical approach">
-        <p className="big">{p.approach}</p>
-      </Row>
-
-      {/* 8. Model development */}
-      <Row label="Model development">
+      <Row label="Full-stack architecture">
         <ul className="list">
-          {p.modelDevelopment.map((item) => (
+          {p.architecture.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       </Row>
 
-      {/* 9. Technologies used */}
+      <Row label="My role">
+        <p className="big">{p.role}</p>
+        <p style={{ color: 'var(--tx2)', marginTop: '8px' }}>{p.roleDetails}</p>
+      </Row>
+
       <Row label="Technologies used">
         <p className="tags">
           {p.tech.map((t) => (
@@ -133,22 +152,14 @@ export default async function Project({ params }: Props) {
         </p>
       </Row>
 
-      {/* 10. Results and evaluation, where verified */}
-      <Row label="Evaluation & results">
-        {p.metrics && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '24px' }}>
-            {p.metrics.map((m) => (
-              <div key={m.label} style={{ border: '1px solid var(--bd)', padding: '20px', borderRadius: '4px' }}>
-                <span className="meta" style={{ display: 'block', marginBottom: '6px' }}>{m.label}</span>
-                <span className="disp h-m" style={{ color: 'var(--tx)' }}>{m.val}</span>
-              </div>
-            ))}
-          </div>
-        )}
-        <p className="big">{p.results}</p>
+      <Row label="Implementation notes">
+        <ul className="list">
+          {p.implementation.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </Row>
 
-      {/* 11. Key contributions */}
       <Row label="Key contributions">
         <ul className="list">
           {p.contributions.map((c, idx) => (
@@ -159,13 +170,22 @@ export default async function Project({ params }: Props) {
         </ul>
       </Row>
 
+      <Row label="Outcome & takeaways">
+        <p className="big">{p.results}</p>
+        <ul className="list">
+          {p.learnings.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+      </Row>
+
       {/* Visuals Gallery */}
-      <section className="wrap gallery" aria-label="Project visual analysis gallery">
+      <section className="wrap gallery" aria-label="Application showcase visuals">
         {p.images.slice(1).map((src, k) => (
           <div key={src} className="pimg" data-clip>
             <Image
               src={src}
-              alt={`${p.title} analysis visual ${k + 2}`}
+              alt={`${p.title} interface visual ${k + 2}`}
               fill
               sizes="(max-width: 820px) 100vw, 50vw"
             />
@@ -173,14 +193,13 @@ export default async function Project({ params }: Props) {
         ))}
       </section>
 
-      {/* 13. Back to Work link (Bottom section) */}
       <div className="wrap" style={{ paddingBlock: 'clamp(28px, 4vw, 48px)' }}>
         <TLink href="/work" className="ulink">
           <ArrowLeft size={16} /> Back to all work
         </TLink>
       </div>
 
-      {/* 12. Previous / Next project navigation */}
+      {/* Previous / Next project navigation */}
       <nav className="pn dark" aria-label="Project navigation">
         <TLink href={`/work/${prev.slug}`} data-cursor="Previous project">
           <span className="meta">Previous project</span>
